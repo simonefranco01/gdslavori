@@ -1,15 +1,7 @@
 User-agent: *
 Allow: /
 
-# Pagine di conversione (form preventivo) — non indicizzare
-Disallow: /preventivo.html
+# Preventivo, grazie, privacy e cookie hanno <meta name="robots" content="noindex, follow">:
+# non vanno bloccate qui, altrimenti Google non legge il noindex.
 
-# Pagina ringraziamento post-form — non indicizzare ma serve a GA4
-Disallow: /grazie.html
-
-# Pagine legali — bassissimo valore SEO
-Disallow: /privacy-policy.html
-Disallow: /cookie-policy.html
-
-# Sitemap del sito
-Sitemap: https://gdslavori.it/sitemap.xml
+Sitemap: https://www.gdslavori.it/sitemap.xml
