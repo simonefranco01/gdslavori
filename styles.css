@@ -2722,3 +2722,57 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{ outline:2px solid
 .section--reviews + .section{ padding-top:clamp(72px, 9vw, 120px); }
 .review-card__text--empty{ display:block; flex:1; }
 .review-card__stars{ font-size:18px; }
+
+/* ================================================================
+   RESTYLING 2027 — effetti UX (round 3)
+   ================================================================ */
+
+/* 1) Transizione tra le pagine (View Transitions native, nessuna libreria).
+   L'header resta fermo, il contenuto sfuma e scorre di poco. */
+@view-transition{ navigation:auto; }
+.header{ view-transition-name:site-header; }
+.wa-fab{ view-transition-name:wa-fab; }
+::view-transition-old(root){ animation:vt-out .35s var(--ease-soft) both; }
+::view-transition-new(root){ animation:vt-in .6s var(--ease-brand) .08s both; }
+@keyframes vt-out{ to{ opacity:0; transform:translateY(-14px); } }
+@keyframes vt-in{ from{ opacity:0; transform:translateY(22px); } }
+
+/* 2) Foto dei servizi: zoom d'ingresso + parallasse leggero (la variabile --py la scrive lo script) */
+.service__img img,
+.services.is-in .service__img img,
+.services.is-in .service:hover .service__img img{
+  transform:translate3d(0, var(--py, 0px), 0) scale(var(--s, 1.22));
+}
+.services.is-in .service__img img{ --s:1.1; }
+.services.is-in .service:hover .service__img img{ --s:1.15; }
+
+/* 4) Passaggio morbido tra le sezioni.
+   Le sezioni chiare lasciano vedere lo sfondo della pagina, che cambia tinta con lo scroll;
+   le sezioni scure entrano "aprendosi" da una forma con gli angoli arrotondati. */
+body{ transition:background-color .9s var(--ease-soft); }
+body.has-flow #target,
+body.has-flow #servizi,
+body.has-flow #metodo,
+body.has-flow #recensioni,
+body.has-flow #bonus{ background:transparent; }
+body.has-flow .step__num{ box-shadow:0 0 0 6px var(--flow-bg, var(--off)), var(--shadow-soft); }
+.section--dark.is-flow{
+  clip-path:inset(0 calc(var(--k, 0) * 4vw) round calc(var(--k, 0) * 36px));
+  will-change:clip-path;
+}
+
+/* 6) Recensioni: mentre le trascini si inclinano nel verso del movimento */
+.review-card{
+  transform:translate3d(0, var(--lift, 0px), 0) rotate(var(--tilt, 0deg));
+  transition:transform .6s var(--ease-brand), box-shadow .4s var(--ease-brand);
+}
+.review-card:hover{ --lift:-6px; transform:translate3d(0, var(--lift), 0) rotate(var(--tilt, 0deg)); }
+.reviews__track.is-dragging .review-card{ transition:transform .15s linear, box-shadow .4s ease; }
+
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){ animation:none; }
+  .section--dark.is-flow{ clip-path:none; }
+  .review-card{ --tilt:0deg !important; }
+  .service__img img{ --py:0px !important; }
+}
+.services.is-in .service__img img{ transition:transform .9s var(--ease-brand); }

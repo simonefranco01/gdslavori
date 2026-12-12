@@ -558,3 +558,90 @@ if (quoteForm){
     }, { passive: false });
   }
 })();
+
+/* ================================================================
+   RESTYLING 2027 — effetti UX (round 3)
+   ================================================================ */
+(function(){
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  const fine = window.matchMedia('(pointer: fine) and (min-width: 961px)');
+  const loop = fn => {
+    let t = false;
+    const run = () => { fn(); t = false; };
+    window.addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
+    window.addEventListener('resize', run);
+    run();
+  };
+  const vh = () => window.innerHeight;
+
+  // 2) Parallasse foto servizi (solo desktop con mouse)
+  const imgs = [...document.querySelectorAll('.service__img img')];
+  if (imgs.length) loop(() => {
+    if (!fine.matches) { imgs.forEach(i => i.style.removeProperty('--py')); return; }
+    imgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh()) return;
+      const p = (r.top + r.height / 2 - vh() / 2) / (vh() / 2 + r.height / 2); // -1..1
+      img.style.setProperty('--py', (p * -9).toFixed(2) + 'px');
+    });
+  });
+
+  // 4a) Sfondo della pagina che cambia tinta tra le sezioni chiare
+  const flow = [
+    ['#target', '#eef0f2'], ['#servizi', '#fafafa'], ['#metodo', '#f6f7f8'],
+    ['#recensioni', '#ffffff'], ['#bonus', '#ffffff']
+  ].map(([s, c]) => [document.querySelector(s), c]).filter(([el]) => el);
+  if (flow.length) {
+    document.body.classList.add('has-flow');
+    let current = '';
+    loop(() => {
+      const mid = vh() * .5;
+      let col = flow[0][1];
+      flow.forEach(([el, c]) => { if (el.getBoundingClientRect().top < mid) col = c; });
+      if (col !== current) {
+        current = col;
+        document.body.style.backgroundColor = col;
+        document.body.style.setProperty('--flow-bg', col);
+      }
+    });
+  }
+
+  // 4b) Sezioni scure che si aprono entrando
+  const darks = [...document.querySelectorAll('#numeri, .final-cta')];
+  darks.forEach(d => d.classList.add('is-flow'));
+  if (darks.length) loop(() => {
+    darks.forEach(d => {
+      const top = d.getBoundingClientRect().top;
+      // k = 1 quando la sezione affiora dal fondo, 0 quando il suo bordo arriva a un terzo dello schermo
+      const k = Math.max(0, Math.min(1, (top - vh() * .33) / (vh() * .67)));
+      d.style.setProperty('--k', k.toFixed(3));
+    });
+  });
+
+  // 6) Recensioni: inclinazione mentre si trascinano
+  const track = document.getElementById('reviewsTrack');
+  if (track) {
+    let down = false, lastX = 0, lastT = 0, tilt = 0, raf = 0;
+    const set = v => track.style.setProperty('--tilt', v.toFixed(2) + 'deg');
+    track.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; lastT = performance.now(); track.classList.add('is-dragging'); });
+    track.addEventListener('pointermove', e => {
+      if (!down) return;
+      const now = performance.now();
+      const v = (e.clientX - lastX) / Math.max(1, now - lastT); // px/ms
+      lastX = e.clientX; lastT = now;
+      tilt = tilt * .7 + Math.max(-3, Math.min(3, v * 4)) * .3;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => set(tilt));
+    });
+    const end = () => {
+      if (!down) return;
+      down = false; tilt = 0;
+      track.classList.remove('is-dragging'); set(0);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.style.setProperty('--tilt', '0deg');
+    // le card ereditano --tilt dal binario
+  }
+})();
