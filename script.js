@@ -645,3 +645,72 @@ if (quoteForm){
     // le card ereditano --tilt dal binario
   }
 })();
+
+/* ================================================================
+   RESTYLING 2027 — altre pagine e pulsanti (round 4)
+   ================================================================ */
+(function(){
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Testata delle pagine interne: titolo che sale riga per riga all'apertura
+  const ph = document.querySelector('.page-hero');
+  if (ph) {
+    const t = ph.querySelector('.page-hero__title');
+    if (t && !t.classList.contains('is-split')) {
+      const parts = t.innerHTML.split(/<br\s*\/?>/i).map(p => p.trim()).filter(Boolean);
+      t.innerHTML = parts.map((p, i) => '<span class="split-line" style="--i:' + i + '"><span>' + p + '</span></span>').join('');
+      t.classList.add('is-split');
+    }
+    const go = () => { ph.classList.add('is-loaded'); t && t.classList.add('is-in'); };
+    if (reduced) go(); else requestAnimationFrame(() => requestAnimationFrame(go));
+  }
+
+  // Servizi: le righe ricevono is-in quando entrano (per lo zoom della foto) + parallasse leggero
+  const rows = [...document.querySelectorAll('.service-row')];
+  if (rows.length && 'IntersectionObserver' in window) {
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); ro.unobserve(e.target); } }), { threshold: .2 });
+    rows.forEach(r => ro.observe(r));
+  } else rows.forEach(r => r.classList.add('is-in'));
+  const fine = window.matchMedia('(pointer: fine) and (min-width: 961px)');
+  if (rows.length && !reduced) {
+    let tk = false;
+    const upd = () => {
+      tk = false;
+      if (!fine.matches) return;
+      rows.forEach(r => {
+        const box = r.querySelector('.service-row__img'); if (!box) return;
+        const b = box.getBoundingClientRect(), vh = window.innerHeight;
+        if (b.bottom < 0 || b.top > vh) return;
+        const p = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2);
+        box.querySelector('img').style.setProperty('--py', (p * -14).toFixed(2) + 'px');
+      });
+    };
+    window.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  // Sezioni scure che si aprono: in fondo alla pagina devono risultare sempre aperte
+  const darks = [...document.querySelectorAll('.section--dark.is-flow')];
+  if (darks.length) {
+    const atEnd = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) darks.forEach(d => d.style.setProperty('--k', '0'));
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(atEnd), { passive: true });
+    atEnd();
+  }
+
+  // Pulsanti: leggera attrazione verso il cursore (solo desktop con mouse)
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.btn').forEach(b => {
+      const strength = b.classList.contains('header__cta') ? 4 : 7;
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        b.style.setProperty('--mx', (x * strength).toFixed(1) + 'px');
+        b.style.setProperty('--my', (y * strength * .6).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+    });
+  }
+})();
