@@ -2776,3 +2776,8 @@ body.has-flow .step__num{ box-shadow:0 0 0 6px var(--flow-bg, var(--off)), var(-
   .service__img img{ --py:0px !important; }
 }
 .services.is-in .service__img img{ transition:transform .9s var(--ease-brand); }
+
+/* Le altre pagine non caricano più JetBrains Mono: tutto ciò che era monospace passa a Montserrat.
+   Unica eccezione l'etichetta "Scroll" dell'hero in home, lasciata identica all'originale. */
+:root{ --ff-mono:"Montserrat", system-ui, sans-serif; }
+.hero__scroll{ font-family:"JetBrains Mono", ui-monospace, monospace; }
