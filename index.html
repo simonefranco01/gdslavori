@@ -41,7 +41,7 @@
 <!-- Fonts (sostituire con self-hosted al lancio per GDPR) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400&text=SCROL&display=swap" />
 
 <!-- JSON-LD LocalBusiness -->
 <script type="application/ld+json">
@@ -287,14 +287,6 @@
 
   <div class="container hero__inner">
 
-    <div class="hero__top">
-      <span class="award-badge" role="img" aria-label="Award 2026 Best Execution">
-        <svg class="award-badge__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.39 6.96H22l-6.18 4.49L18.18 22 12 17.27 5.82 22l2.36-8.55L2 8.96h7.61z"/></svg>
-        <span>Award 2026</span>
-        <span class="award-badge__sep">·</span>
-        <span>Best Execution</span>
-      </span>
-    </div>
 
     <h1 class="h-display hero__headline" id="hero-title">
       <span class="line"><span class="word"><span>Costruiamo</span></span> <span class="word"><span>qualità.</span></span></span><br/>
@@ -340,7 +332,7 @@
 
       <article class="target-card">
         <div class="target-card__head">
-        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 22L24 8l18 14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
           <path d="M10 20v20h28V20" stroke="currentColor" stroke-width="2"/>
           <path d="M20 40V28h8v12" stroke="currentColor" stroke-width="2"/>
@@ -357,7 +349,7 @@
 
       <article class="target-card">
         <div class="target-card__head">
-        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M8 42V12l14-6 14 6v30" stroke="currentColor" stroke-width="2"/>
           <path d="M8 42h32" stroke="currentColor" stroke-width="2"/>
           <path d="M16 20h4M16 28h4M28 20h4M28 28h4M20 42v-8h8v8" stroke="currentColor" stroke-width="2"/>
@@ -374,7 +366,7 @@
 
       <article class="target-card">
         <div class="target-card__head">
-        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <svg class="target-card__icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
           <path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="2"/>
           <circle cx="24" cy="24" r="3" fill="currentColor"/>
@@ -507,70 +499,6 @@
   </div>
 </section>
 
-
-<!-- ============ SECTION 3B — LAVORI RECENTI ============ -->
-<section class="section section--light-tight lavori" id="lavori" aria-labelledby="lavori-title">
-  <div class="container">
-    <header class="lavori__head">
-      <div>
-        <span class="eyebrow eyebrow-large">Cantieri reali</span>
-        <h2 class="h-2" id="lavori-title" data-split style="margin-top:24px">Alcuni lavori<br/>che abbiamo consegnato.</h2>
-      </div>
-      <div class="lavori__nav" aria-hidden="true">
-        <button class="lavori__btn" type="button" data-lavori="prev" tabindex="-1"><svg viewBox="0 0 14 10" fill="none"><path d="M13 5H1m0 0l4-4M1 5l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button class="lavori__btn" type="button" data-lavori="next" tabindex="-1"><svg viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      </div>
-    </header>
-  </div>
-  <div class="lavori__track" tabindex="0" aria-label="Lavori recenti, scorri in orizzontale">
-    <a class="lavoro" href="portfolio.html">
-      <figure class="lavoro__img"><img src="assets/portfolio/caffe-delle-logge/01.webp" alt="Interno del Caffè delle Logge a Prato dopo la tinteggiatura" loading="lazy" /></figure>
-      <span class="lavoro__tag">Commerciale · Prato</span>
-      <h3 class="lavoro__title">Caffè delle Logge</h3>
-    </a>
-    <a class="lavoro" href="portfolio.html">
-      <figure class="lavoro__img"><img src="assets/portfolio/terratetto-bagni/06-bagno-a-completato.webp" alt="Bagno completato nella ristrutturazione di un terratetto" loading="lazy" /></figure>
-      <span class="lavoro__tag">Residenziale</span>
-      <h3 class="lavoro__title">Terratetto, bagni rifatti</h3>
-    </a>
-    <a class="lavoro lavoro--prima-dopo" href="portfolio.html">
-      <figure class="lavoro__img">
-        <img src="assets/portfolio/impermeabilizzazione-copertura/post-01.webp" alt="Copertura piana dopo l'impermeabilizzazione" loading="lazy" />
-        <img class="lavoro__prima" src="assets/portfolio/impermeabilizzazione-copertura/pre-01.webp" alt="" loading="lazy" />
-        <span class="lavoro__badge"><span class="is-prima">Prima</span><span class="is-dopo">Dopo</span></span>
-      </figure>
-      <span class="lavoro__tag">Copertura piana</span>
-      <h3 class="lavoro__title">Ripristino e impermeabilizzazione</h3>
-    </a>
-    <a class="lavoro" href="portfolio.html">
-      <figure class="lavoro__img"><img src="assets/portfolio/naif-discoteque/01.webp" alt="Locale Naïf a Prato dopo ristrutturazione e tinteggiatura" loading="lazy" /></figure>
-      <span class="lavoro__tag">Commerciale · Prato</span>
-      <h3 class="lavoro__title">Naïf, ristrutturazione e tinteggiatura</h3>
-    </a>
-    <a class="lavoro lavoro--prima-dopo" href="portfolio.html">
-      <figure class="lavoro__img">
-        <img src="assets/portfolio/ricostruzione-vialetto-tinteggio-facciata/cover-vialetto-facciata-nuova.webp" alt="Vialetto ricostruito e facciata tinteggiata" loading="lazy" />
-        <img class="lavoro__prima" src="assets/portfolio/ricostruzione-vialetto-tinteggio-facciata/01-vialetto-pre.webp" alt="" loading="lazy" />
-        <span class="lavoro__badge"><span class="is-prima">Prima</span><span class="is-dopo">Dopo</span></span>
-      </figure>
-      <span class="lavoro__tag">Esterni</span>
-      <h3 class="lavoro__title">Vialetto e facciata</h3>
-    </a>
-    <a class="lavoro" href="portfolio.html">
-      <figure class="lavoro__img"><img src="assets/portfolio/ristrutturazione-magazzino/01.webp" alt="Magazzino durante e dopo la ristrutturazione" loading="lazy" /></figure>
-      <span class="lavoro__tag">Industriale</span>
-      <h3 class="lavoro__title">Ristrutturazione magazzino</h3>
-    </a>
-    <span class="lavori__spacer" aria-hidden="true"></span>
-  </div>
-  <div class="container lavori__foot">
-    <a href="portfolio.html" class="arrow-link">
-      Tutti i lavori nel portfolio
-      <svg class="arrow" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
-    </a>
-  </div>
-</section>
-
 <!-- ============ SECTION 4 — NUMBERS ============ -->
 <section class="section section--dark" id="numeri" aria-labelledby="numbers-title">
   <div class="container">
@@ -612,7 +540,7 @@
 
 <!-- ============ SECTION 6 — PROCESS ============ -->
 <section class="section section--off" id="metodo" aria-labelledby="process-title">
-  <div class="container metodo-layout">
+  <div class="container">
     <header class="section-head reveal">
       <div>
         <span class="eyebrow eyebrow-large">Come lavoriamo</span>
@@ -625,8 +553,7 @@
       </p>
     </header>
 
-    <ol class="process" style="list-style:none;padding:0;margin:0">
-      <li class="process__rail" aria-hidden="true"><span class="process__fill"></span></li>
+    <ol class="process reveal-stagger" style="list-style:none;padding:0;margin:0">
       <li class="step">
         <span class="step__num">01</span>
         <h3 class="step__title">Sopralluogo gratuito</h3>
@@ -648,6 +575,141 @@
         <p class="step__desc">Pulizia, collaudo, certificazioni e garanzia. Restiamo disponibili anche per gli interventi successivi.</p>
       </li>
     </ol>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 6B — RECENSIONI ============ -->
+<section class="section section--reviews" id="recensioni" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <span class="eyebrow eyebrow-large">Recensioni Google</span>
+        <h2 class="h-2 section-head__title" id="reviews-title" data-split>
+          Cosa dicono<br/>i nostri clienti.
+        </h2>
+      </div>
+      <p class="lead section-head__intro">
+        Recensioni vere, lasciate su Google da chi ha già lavorato con noi.
+      </p>
+    </header>
+  </div>
+  <div class="reviews reveal" aria-label="Recensioni Google">
+    <div class="reviews__viewport">
+      <div class="reviews__track" id="reviewsTrack">
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">PG</span><span><strong>Pietro Gubitoso</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GV</span><span><strong>Gabriele Velonà</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Perfetti e puntuali in ogni lavoro.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">PC</span><span><strong>Pietro Chiesi</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Mi sono rivolto loro per la realizzazione di un pergolato per l'impianto fotovoltaico e la ristrutturazione del tetto della mia casa, mi sono trovato molto bene, seri, molto professionali e responsabili e hanno rispettato tempi e modalità come da accordi. Se avrò bisogno di realizzare nuove opere sicuramente mi rivolgerò a loro.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">DB</span><span><strong>Daniele Bianucci</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Impresa seria, professionale e affidabile. Un ringraziamento speciale a Mario, il titolare, sempre disponibile, competente e attento a ogni esigenza del cliente. Lavori eseguiti con grande cura e precisione, rispettando tempi e accordi. Risultato finale oltre le aspettative. Consigliatissima!</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MC</span><span><strong>Martina Cosentino</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ho affidato alla ditta l'ammodernamento di alcune stanze della mia abitazione come il bagno e la cucina, la ditta ha lavorato con professionalità e discrezione rispettando tempi e costi. Vorrei infine dire che la cosa più importante è stata la pazienza del titolare e del suo team che ha trovato la giusta soluzione alle mie aspettative.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MM</span><span><strong>Margherita Martini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">JG</span><span><strong>Jack G Jamba</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ho ristrutturato la cucina e il salotto per creare un open space, sono stati molto gentili ed efficienti, hanno lasciato tutto pulito, siamo molto soddisfatti! Grazie.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">EB</span><span><strong>Elisa Badini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GC</span><span><strong>Gabriella Ciolini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ci siamo affidati a loro per una ristrutturazione di un nostro locale nei pressi di Prato e abbiamo trovato un proprietario sempre disponibile, gentile e cortese. La squadra che ha fatto i lavori è stata veloce, efficiente ed ha lasciato tutto in ordine e pulito a fine lavori.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GE</span><span><strong>GS Event</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">I miei genitori si sono affidati a questa impresa per ristrutturare il bagno e siamo rimasti molto colpiti dalla loro cura nei dettagli, disponibilità e problem-solving. Super consigliati!</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MC</span><span><strong>Martina Cavallini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <!-- secondo set identico: serve allo scorrimento infinito -->
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">PG</span><span><strong>Pietro Gubitoso</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GV</span><span><strong>Gabriele Velonà</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Perfetti e puntuali in ogni lavoro.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">PC</span><span><strong>Pietro Chiesi</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Mi sono rivolto loro per la realizzazione di un pergolato per l'impianto fotovoltaico e la ristrutturazione del tetto della mia casa, mi sono trovato molto bene, seri, molto professionali e responsabili e hanno rispettato tempi e modalità come da accordi. Se avrò bisogno di realizzare nuove opere sicuramente mi rivolgerò a loro.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">DB</span><span><strong>Daniele Bianucci</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Impresa seria, professionale e affidabile. Un ringraziamento speciale a Mario, il titolare, sempre disponibile, competente e attento a ogni esigenza del cliente. Lavori eseguiti con grande cura e precisione, rispettando tempi e accordi. Risultato finale oltre le aspettative. Consigliatissima!</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MC</span><span><strong>Martina Cosentino</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ho affidato alla ditta l'ammodernamento di alcune stanze della mia abitazione come il bagno e la cucina, la ditta ha lavorato con professionalità e discrezione rispettando tempi e costi. Vorrei infine dire che la cosa più importante è stata la pazienza del titolare e del suo team che ha trovato la giusta soluzione alle mie aspettative.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MM</span><span><strong>Margherita Martini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">JG</span><span><strong>Jack G Jamba</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ho ristrutturato la cucina e il salotto per creare un open space, sono stati molto gentili ed efficienti, hanno lasciato tutto pulito, siamo molto soddisfatti! Grazie.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">EB</span><span><strong>Elisa Badini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text review-card__text--empty" aria-hidden="true"></p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GC</span><span><strong>Gabriella Ciolini</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">Ci siamo affidati a loro per una ristrutturazione di un nostro locale nei pressi di Prato e abbiamo trovato un proprietario sempre disponibile, gentile e cortese. La squadra che ha fatto i lavori è stata veloce, efficiente ed ha lasciato tutto in ordine e pulito a fine lavori.</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">GE</span><span><strong>GS Event</strong><small>Recensione Google</small></span></footer>
+        </article>
+        <article class="review-card" aria-hidden="true">
+          <div class="review-card__stars" aria-label="5 stelle su 5">★★★★★</div>
+          <p class="review-card__text">I miei genitori si sono affidati a questa impresa per ristrutturare il bagno e siamo rimasti molto colpiti dalla loro cura nei dettagli, disponibilità e problem-solving. Super consigliati!</p>
+          <footer class="review-card__who"><span class="review-card__avatar" aria-hidden="true">MC</span><span><strong>Martina Cavallini</strong><small>Recensione Google</small></span></footer>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
