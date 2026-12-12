@@ -449,3 +449,134 @@ if (quoteForm){
     touchStartX = null;
   });
 })();
+
+/* ================================================================
+   RESTYLING 2027 — motion
+   ================================================================ */
+(function(){
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = (els, cb, opts) => {
+    if (!('IntersectionObserver' in window) || reduced) { els.forEach(el => cb(el)); return; }
+    const o = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { cb(e.target); o.unobserve(e.target); }
+    }), opts || { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => o.observe(el));
+  };
+
+  // ---- Titoli divisi in righe (sui <br/>) che salgono una alla volta
+  document.querySelectorAll('[data-split], .section-head__title').forEach(h => {
+    if (h.classList.contains('is-split')) return;
+    const parts = h.innerHTML.split(/<br\s*\/?>/i).map(p => p.trim()).filter(Boolean);
+    h.innerHTML = parts.map((p, i) => '<span class="split-line" style="--i:' + i + '"><span>' + p + '</span></span>').join('');
+    h.classList.add('is-split');
+  });
+  io(document.querySelectorAll('.is-split'), el => el.classList.add('is-in'), { threshold: .4 });
+  io(document.querySelectorAll('.final-cta, .lavori, .numbers'), el => el.classList.add('is-in'), { threshold: .25 });
+
+  // ---- Header: sparisce quando scendi, torna quando risali
+  const header = document.getElementById('site-header');
+  const nav = document.getElementById('primary-nav');
+  if (header && !reduced) {
+    let lastY = window.scrollY, ticking = false;
+    const upd = () => {
+      const y = window.scrollY;
+      const open = nav && nav.classList.contains('is-open');
+      if (!open && y > 320 && y > lastY + 4) header.classList.add('is-hidden');
+      else if (y < lastY - 4 || y < 320) header.classList.remove('is-hidden');
+      lastY = y; ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+  }
+
+  // ---- Lavori recenti: trascina, frecce, prima/dopo
+  const track = document.querySelector('.lavori__track');
+  if (track) {
+    track.querySelectorAll('.lavoro').forEach((c, i) => c.style.setProperty('--i', i));
+    const step = () => (track.querySelector('.lavoro')?.getBoundingClientRect().width || 300) + 24;
+    const prev = document.querySelector('[data-lavori="prev"]');
+    const next = document.querySelector('[data-lavori="next"]');
+    const sync = () => {
+      if (prev) prev.disabled = track.scrollLeft < 8;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    prev && prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next && next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true }); sync();
+
+    // trascinamento col mouse (su touch lo scroll è nativo)
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return; down = false;
+      if (moved) {
+        track.classList.remove('is-dragging');
+        const s = step(); track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: 'smooth' });
+      }
+    });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+    // prima/dopo: passando il mouse la foto "prima" segue il cursore
+    track.querySelectorAll('.lavoro--prima-dopo').forEach(card => {
+      const fig = card.querySelector('.lavoro__img');
+      fig.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || down) return;
+        const r = fig.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+        card.style.setProperty('--x', x + '%'); card.classList.add('is-comparing');
+      });
+      fig.addEventListener('pointerleave', () => { card.style.setProperty('--x', '0%'); card.classList.remove('is-comparing'); });
+      // su touch: un tocco sulla foto mostra il prima, un altro torna al dopo
+      fig.addEventListener('touchstart', () => {
+        const on = card.classList.toggle('is-comparing');
+        card.style.setProperty('--x', on ? '100%' : '0%');
+      }, { passive: true });
+    });
+  }
+
+  // ---- Metodo: la linea arancione si riempie con lo scroll, la fase corrente si accende
+  const process = document.querySelector('.metodo-layout .process');
+  if (process) {
+    const steps = [...process.querySelectorAll('.step')];
+    const fill = process.querySelector('.process__fill');
+    io(steps, s => s.classList.add('is-seen'), { threshold: .5 });
+    if (!reduced) {
+      let t = false;
+      const upd = () => {
+        const mid = window.innerHeight * 0.55;
+        const r = process.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+        if (fill) fill.style.setProperty('--p', p.toFixed(3));
+        let active = -1;
+        steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) active = i; });
+        steps.forEach((s, i) => s.classList.toggle('is-active', i === active));
+        t = false;
+      };
+      window.addEventListener('scroll', () => { if (!t) { requestAnimationFrame(upd); t = true; } }, { passive: true });
+      upd();
+    } else steps.forEach(s => s.classList.add('is-active'));
+  }
+
+  // ---- CTA finale: la scritta GDS sullo sfondo scorre piano
+  const fc = document.querySelector('.final-cta');
+  if (fc && !reduced) {
+    let t = false;
+    const upd = () => {
+      const r = fc.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+      fc.style.setProperty('--px', ((p - .5) * -160).toFixed(1) + 'px');
+      t = false;
+    };
+    window.addEventListener('scroll', () => { if (!t) { requestAnimationFrame(upd); t = true; } }, { passive: true });
+    upd();
+  }
+})();
